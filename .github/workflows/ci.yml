@@ -14,8 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         # Prisma 7 requires Node 20.19+ / 22.12+ / 24+, and its installer refuses
-        # to run on anything older.
-        node-version: [20.x, 22.x, 24.x]
+        # to run on anything older. Prisma 7.10 accepts Node 26 (its dependency
+        # ranges allow it) and runs there, though its installer prints a support
+        # warning on 26.
+        node-version: [20.x, 22.x, 24.x, 26.x]
 
     steps:
       - name: Checkout code
